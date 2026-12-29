@@ -66,6 +66,8 @@ dialog p{margin:0 0 10px}
 .list time{flex:none;width:140px;color:#46595a}
 .list span{flex:1}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* fenêtre étroite : la feuille est réduite pour tenir en entier ; l'impression reste en A4 */
+@media screen{.page{zoom:var(--z,1)}}
 @page{size:A4;margin:0}
 @media print{
  body{background:#fff;padding:0}
@@ -255,6 +257,8 @@ $('file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var
  if(!okDb(d)){alert('Ce fichier n’est pas une copie de secours de la carte.');return}
  if(!confirm('Remplacer la carte actuelle et son historique par cette copie ?'))return;db=up(d);undo=[];sel=null;$('dlg').close();save();draw();toast('Copie de secours reprise')};r.readAsText(f)};
 addEventListener('storage',function(e){if(e.key===KEY&&e.newValue)location.reload()});
+function zoom(){document.documentElement.style.setProperty('--z',Math.min(1,(document.documentElement.clientWidth-40)/794).toFixed(3))}
+addEventListener('resize',zoom);zoom();
 addEventListener('pagehide',function(){if(db)done()});
 openIdb().then(function(o){idb=o;return readIdb()}).then(function(x){
  var a=null,b=parse(x);try{a=parse(localStorage.getItem(KEY))}catch(e){}
