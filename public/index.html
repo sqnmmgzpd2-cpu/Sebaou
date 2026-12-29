@@ -60,6 +60,7 @@ body:not(.edit) .e,body.edit .v{display:none}
 body.edit #top{background:#fdf0cf;border-bottom:3px solid #e2a32b}
 #bye{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;text-align:center}
 #bye.on{display:flex}#bye h2{margin:0;font-size:32px;color:var(--teal)}#bye p{margin:0 0 14px;font-size:19px}
+#decors{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}#decors button{display:flex;flex-direction:column;gap:6px;padding:8px}#decors button[aria-pressed=true]{border:3px solid var(--red);padding:6px}#decors .pv{height:46px;width:100%;overflow:hidden;display:flex;align-items:center}#decors svg{display:block;width:100%;height:auto}dialog h3{margin:18px 0 8px;font-size:17px}
 details{margin-top:20px}summary{cursor:pointer;padding:8px 0;color:var(--teal);font-weight:500}
 dialog h2{margin:0 0 6px;font-size:22px;color:var(--teal)}
 dialog h2:not(:first-of-type){margin-top:24px}
@@ -107,7 +108,7 @@ dialog p{margin:0 0 10px}
  <h2>Anciennes cartes</h2>
  <div class="list" id="vers" tabindex="0"></div>
  <details><summary>Réglages</summary><p id="bk"></p>
- <div class="acts"><button id="save2">Faire une copie de secours</button><button id="load">Reprendre une copie</button><button id="style"></button></div></details>
+ <div class="acts"><button id="save2">Faire une copie de secours</button><button id="load">Reprendre une copie</button></div><h3>Motif en haut des cartes</h3><div id="decors"></div></details>
  <div class="acts"><button class="main" id="close">Fermer</button></div>
  <input type="file" id="file" accept=".json,application/json" hidden>
 </dialog>
@@ -119,6 +120,12 @@ dialog p{margin:0 0 10px}
 'use strict';
 var KEY='sebaou-carte-v1', $=function(i){return document.getElementById(i)};
 var ART={arcades:'<svg aria-hidden="true" width="794" height="190" viewBox="0 0 794 190"><defs><pattern id="a" width="158.8" height="190" patternUnits="userSpaceOnUse"><rect width="158.8" height="190" fill="#0b5a5e"/><rect width="158.8" height="8" fill="#e2a32b"/><path d="M22 190V142H32.6V131A54 54 0 1 1 126.2 131V142H136.8V190Z" fill="#fff"/><path d="M23.1 136.5A65 65 0 1 1 135.7 136.5" fill="none" stroke="#fff" stroke-width="23"/><path d="M23.1 136.5A65 65 0 1 1 135.7 136.5" fill="none" stroke="#b23a22" stroke-width="23" stroke-dasharray="18.15 18.15"/><path d="M0 142H32.6L22 158H0ZM158.8 142H126.2L136.8 158H158.8Z" fill="#e2a32b"/><path d="M0 180H28V190H0ZM158.8 180H130.8V190H158.8Z" fill="#e2a32b"/><path d="M0 30L11 44L0 58ZM158.8 30L147.8 44L158.8 58Z" fill="#e2a32b"/></pattern></defs><rect width="794" height="190" fill="url(#a)"/></svg>',losanges:'<svg aria-hidden="true" width="794" height="60" viewBox="0 0 794 60"><defs><pattern id="b" width="39.7" height="60" patternUnits="userSpaceOnUse"><rect width="39.7" height="60" fill="#0b5a5e"/><rect width="39.7" height="6" fill="#e2a32b"/><rect y="54" width="39.7" height="6" fill="#e2a32b"/><path d="M19.85 13L36.85 30L19.85 47L2.85 30Z" fill="#fff"/><path d="M19.85 21L28.85 30L19.85 39L10.85 30Z" fill="#b23a22"/></pattern></defs><rect width="794" height="60" fill="url(#b)"/></svg>'};
+ART.colonnes='<svg aria-hidden="true" width="794" height="190" viewBox="0 0 794 190"><defs><pattern id="pc" width="158.8" height="190" patternUnits="userSpaceOnUse"><rect width="158.8" height="190" fill="#0b5a5e"/><rect width="158.8" height="10" fill="#e2a32b"/><rect y="180" width="158.8" height="10" fill="#e2a32b"/><path d="M17.4 190V140.6A66 66 0 1 1 141.4 140.6V190H122.6V133.7A46 46 0 1 0 36.2 133.7V190Z" fill="#fff" fill-rule="evenodd"/><rect y="110" width="17.4" height="70" fill="#fff"/><rect x="141.4" y="110" width="17.4" height="70" fill="#fff"/><rect y="102" width="24" height="9" fill="#e2a32b"/><rect x="134.8" y="102" width="24" height="9" fill="#e2a32b"/><rect y="172" width="24" height="8" fill="#e2a32b"/><rect x="134.8" y="172" width="24" height="8" fill="#e2a32b"/><path d="M79.4 54L85.4 62L79.4 70L73.4 62Z" fill="#b23a22"/></pattern></defs><rect width="794" height="190" fill="url(#pc)"/></svg>';
+ART.zellige='<svg aria-hidden="true" width="794" height="158.8" viewBox="0 0 794 158.8"><defs><pattern id="pz" width="79.4" height="79.4" patternUnits="userSpaceOnUse"><rect width="79.4" height="79.4" fill="#0b5a5e"/><g fill="none" stroke="#e2a32b" stroke-width="3"><rect x="18.7" y="18.7" width="42" height="42"/><rect x="18.7" y="18.7" width="42" height="42" transform="rotate(45 39.7 39.7)"/></g><path d="M39.7 30L49.4 39.7L39.7 49.4L30 39.7Z" fill="#fff"/><path d="M39.7 35.7L43.7 39.7L39.7 43.7L35.7 39.7Z" fill="#b23a22"/><path d="M0 30L9.7 39.7L0 49.4ZM79.4 30L69.7 39.7L79.4 49.4ZM30 0L39.7 9.7L49.4 0ZM30 79.4L39.7 69.7L49.4 79.4Z" fill="#e2a32b"/></pattern></defs><rect width="794" height="158.8" fill="url(#pz)"/></svg>';
+ART.croissant='<svg aria-hidden="true" width="794" height="120" viewBox="0 0 794 120"><rect width="794" height="120" fill="#0b5a5e"/><rect width="794" height="10" fill="#e2a32b"/><rect y="110" width="794" height="10" fill="#e2a32b"/><g fill="#e2a32b"><rect y="56" width="300" height="4"/><rect x="494" y="56" width="300" height="4"/><path d="M60 48L70 58L60 68L50 58ZM130 48L140 58L130 68L120 58ZM200 48L210 58L200 68L190 58ZM270 48L280 58L270 68L260 58ZM524 48L534 58L524 68L514 58ZM594 48L604 58L594 68L584 58ZM664 48L674 58L664 68L654 58ZM734 48L744 58L734 68L724 58Z"/></g><circle cx="370" cy="60" r="42" fill="#fff"/><circle cx="392" cy="48" r="36" fill="#0b5a5e"/><path d="M435 55L445.5 62.6L441.5 74.9L428.5 74.9L424.5 62.6Z" fill="#fff"/></svg>';
+ART.vagues='<svg aria-hidden="true" width="794" height="90" viewBox="0 0 794 90"><rect width="794" height="90" fill="#0b5a5e"/><rect width="794" height="8" fill="#e2a32b"/><rect y="82" width="794" height="8" fill="#e2a32b"/><g fill="none" stroke="#fff" stroke-width="3"><path d="M0 41C66 21 132 61 198 41S330 21 397 41 529 61 595 41 727 21 794 41"/><path d="M0 59C66 39 132 79 198 59S330 39 397 59 529 79 595 59 727 39 794 59" opacity=".55"/></g></svg>';
+ART.aucun='';
+var DECORS=[['arcades','Arcades'],['colonnes','Arceaux mauresques'],['zellige','Zellige'],['losanges','Losanges'],['croissant','Croissant et étoile'],['vagues','Vagues'],['aucun','Sans motif']];
 var uid=function(){return Math.random().toString(36).slice(2,10)};
 var S=function(t,a){return{id:uid(),t:t,items:a.map(function(x){return{id:uid(),n:x[0],p:x[1]}})}};
 function start(){return{style:'arcades',name:'Le Sebaou',note:'Prix en euros, service compris',pages:[
@@ -209,7 +216,7 @@ function draw(){
    if(editing&&!k.length)col.appendChild(btn('+ Ajouter une rubrique',function(){change(function(){k.push(S('Nouvelle rubrique',[['','']]))})},'addsec'));
    g.appendChild(col)});
   inn.appendChild(g);pg.appendChild(inn);P.appendChild(pg)});
- $('tb').setAttribute('aria-pressed',tab==='b');$('tr').setAttribute('aria-pressed',tab==='r');$('tv').setAttribute('aria-pressed',tab==='v');$('style').textContent='Décor : '+(c.style==='arcades'?'arcades':'losanges');$('undo').disabled=!undo.length;
+ $('tb').setAttribute('aria-pressed',tab==='b');$('tr').setAttribute('aria-pressed',tab==='r');$('tv').setAttribute('aria-pressed',tab==='v');$('undo').disabled=!undo.length;
  pick(sel);fit();check()}
 function sync(k,v,me){document.querySelectorAll('[data-k="'+k+'"]').forEach(function(x){if(x!==me)x.textContent=v})}
 var full=[];
@@ -240,6 +247,7 @@ function hist(){var L=$('log');L.textContent='';if(!db.log.length)L.appendChild(
  var V=$('vers');V.textContent='';db.vers.forEach(function(v){var d=el('div');d.appendChild(el('time','',when(v.t)));d.appendChild(el('span','',NOM[v.k||'b']+' : '+v.x));
   d.appendChild(btn('Reprendre',function(){if(!confirm('Remettre cette ancienne carte à la place de la carte actuelle ?'))return;$('dlg').close();var k=v.k||'b';version('Avant reprise d’une ancienne carte',k);tab=k;change(function(){copy(v.card).pages.forEach(function(p,i){if(of(i)===k)db.card.pages[i]=p});log('Carte reprise : '+v.x+' du '+when(v.t));sel=null});toast('Ancienne carte reprise',true)}));V.appendChild(d)});
  $('bk').textContent=(db.bk?'Dernière copie : '+when(db.bk)+'. ':'Aucune copie pour le moment. ')+'Gardez-en une sur une clé USB : elle sert si l’ordinateur change ou si le navigateur est vidé.';
+ var D=$('decors');D.textContent='';DECORS.forEach(function(t){var b=btn('',function(){$('dlg').close();change(function(){db.card.style=t[0]});scrollTo(0,0)}),p=el('span','pv');p.innerHTML=ART[t[0]];b.appendChild(p);b.appendChild(el('span','',t[1]));b.setAttribute('aria-pressed',db.card.style===t[0]);D.appendChild(b)});
  if(!$('dlg').open)$('dlg').showModal()}
 function doPrint(ks){done();show=ks;draw();var m=missing(),q=[];if(m.length)q.push(manque(m));if(full.length)q.push('Une page est trop remplie.');
  if(q.length&&!confirm(q.join('\n')+'\n\nImprimer quand même ?')){show=null;draw();return}
@@ -256,7 +264,6 @@ function finish(){done();todo=['b','v','r'].filter(function(k){return part(db.ca
 $('mod').onclick=function(){mode(true)};$('end').onclick=finish;$('print').onclick=function(){doPrint([tab])};$('fprint').onclick=function(){doPrint(todo)};
 $('fclose').onclick=function(){$('fin').close();quit()};$('again').onclick=function(){$('bye').classList.remove('on')};
 $('undo').onclick=back;$('hist').onclick=function(){done();hist()};$('close').onclick=function(){$('dlg').close()};
-$('style').onclick=function(){done();change(function(){db.card.style=db.card.style==='arcades'?'losanges':'arcades'})};
 $('save2').onclick=backup;$('load').onclick=function(){$('file').click()};
 $('file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){var d=null;try{d=deco(JSON.parse(r.result))}catch(e){}
  if(!okDb(d)){alert('Ce fichier n’est pas une copie de secours de la carte.');return}
