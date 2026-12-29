@@ -2,8 +2,8 @@
 
 Appli d'une seule page pour modifier et imprimer les cartes du restaurant Le Sebaou.
 
-- `index.html` : toute l'appli (styles, police, décors et programme compris). Elle marche aussi sans Internet, ouverte directement sur un PC.
-- `_headers` : réglages pour Cloudflare Pages (toujours la dernière version, pas de référencement).
+- `public/index.html` : toute l'appli (styles, police, décors et programme compris). Elle marche aussi sans Internet, ouverte directement sur un PC.
+- `public/_headers` : réglages pour Cloudflare (toujours la dernière version, pas de référencement).
 
 ## Principes
 
@@ -12,6 +12,6 @@ Appli d'une seule page pour modifier et imprimer les cartes du restaurant Le Seb
 - Peu de boutons : l'appli doit rester simple.
 - Pas de base de données : les prix et l'historique restent dans le navigateur du PC. La copie de secours est dans « Historique », puis « Réglages ».
 
-## Cloudflare Pages
+## Mise en ligne
 
-Aucune compilation : commande de build vide, dossier de sortie `/`.
+Le projet Cloudflare « sebaou » est relié à ce dépôt : chaque envoi sur `main` met le site à jour (`npx wrangler deploy`, réglé par `wrangler.jsonc`). Seul le dossier `public` est mis en ligne.
