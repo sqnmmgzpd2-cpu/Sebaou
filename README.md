@@ -5,6 +5,8 @@ Appli d'une seule page pour modifier et imprimer les cartes du restaurant Le Seb
 - `public/index.html` : toute l'appli (styles, police, décors et programme compris). Elle marche aussi sans Internet, ouverte directement sur un PC.
 - `public/_headers` : réglages pour Cloudflare (toujours la dernière version, pas de référencement).
 
+- `public/manifest.webmanifest`, `public/sw.js`, `public/icone-*.png` : installation sur le PC et ouverture sans Internet.
+
 ## Principes
 
 - Trois cartes, imprimées séparément : boissons et desserts, vins, repas.

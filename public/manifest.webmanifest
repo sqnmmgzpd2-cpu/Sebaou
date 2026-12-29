@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Le Sebaou",
+  "short_name": "Le Sebaou",
+  "description": "Modifier et imprimer les cartes du restaurant Le Sebaou",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#dfe5e5",
+  "theme_color": "#0b5a5e",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
